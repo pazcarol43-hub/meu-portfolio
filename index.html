@@ -123,15 +123,23 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .card-img {
+    .card-banner {
       width: 100%;
-      height: 130px;
-      object-fit: cover;
+      height: 110px;
       border-radius: 8px;
-      background: #1e293b;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
     }
 
     .card h3 {
@@ -179,7 +187,7 @@
       <div class="cards">
         <article class="card">
           <div>
-            <img src="perfil.jpg.jpeg" alt="Capa do projeto Atividades do Programa Trilhas" class="card-img" />
+            <div class="card-banner">&lt; lógica &amp; trilhas /&gt;</div>
             <h3>Atividades e Lógica de Programação</h3>
             <p>Exercícios e projetos desenvolvidos ao longo das aulas e módulos do Programa Trilhas.</p>
           </div>
@@ -188,7 +196,7 @@
 
         <article class="card">
           <div>
-            <img src="perfil.jpg.jpeg" alt="Capa do projeto Formulário Trilhas" class="card-img" />
+            <div class="card-banner">&lt; formulário /&gt;</div>
             <h3>Formulário Trilhas</h3>
             <p>Projeto prático de formulário desenvolvido durante o programa.</p>
           </div>
@@ -197,7 +205,7 @@
 
         <article class="card">
           <div>
-            <img src="perfil.jpg.jpeg" alt="Capa do portfólio publicado" class="card-img" />
+            <div class="card-banner">&lt; portfólio /&gt;</div>
             <h3>Portfólio Atualizado</h3>
             <p>Versão publicada e atualizada do portfólio profissional no GitHub Pages.</p>
           </div>
