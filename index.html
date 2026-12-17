@@ -1,17 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caroline da Paz Araújo | Meu Primeiro Portfólio</title>
+  <title>&lt;carol/&gt; | Caroline da Paz Araújo</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
+      --bg: #09090b;
+      --surface: #111115;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #eab308;
     }
 
     * {
@@ -21,206 +22,317 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    .container {
-      max-width: 920px;
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 36px 20px 64px;
     }
 
-    .perfil-topo {
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #09090b;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .hero {
+      padding: 16px 0 52px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
       display: flex;
       align-items: center;
       gap: 20px;
       flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 32px;
+      margin-bottom: 18px;
     }
 
-    .foto-perfil {
-      width: 104px;
-      height: 104px;
+    .avatar {
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--accent);
       flex-shrink: 0;
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.9rem;
-    }
-
-    .descricao {
-      margin: 0 0 16px;
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--muted);
-      font-size: 1rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
     }
 
-    .botoes {
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 0 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 0 0 20px;
+    }
+
+    .about p {
+      color: #d4d4d8;
+      max-width: 720px;
+      margin: 0 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+
+    .skills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .btn-primario {
-      background: var(--accent);
-      color: #0f172a;
-    }
-
-    .btn-secundario {
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    section {
+    .skill {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.4rem;
-    }
-
-    p {
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .card {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .card-banner {
-      width: 100%;
-      height: 110px;
+      padding: 8px 14px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
-
-    .card p {
-      margin: 0;
       font-size: 0.9rem;
+      color: #e4e4e7;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 28px 24px 40px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="perfil-topo">
-      <img src="perfil.jpg.jpeg" alt="Foto de Caroline da Paz Araújo" class="foto-perfil" />
-      <div>
-        <h1>Caroline da Paz Araújo</h1>
-        <p class="descricao">Desenvolvedor Front-end no Programa Trilhas</p>
-        <div class="botoes">
-          <a href="#sobre-mim" class="btn btn-primario">Sobre mim</a>
-          <a href="#meus-projetos" class="btn btn-secundario">Veja meus projetos</a>
-          <a href="#certificados" class="btn btn-secundario">Veja meus certificados</a>
+<body id="inicio">
+  <header>
+    <a class="brand mono" href="#inicio">
+      <span class="brand-badge">C</span>
+      <span>&lt;carol/&gt;</span>
+    </a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#competencias">Competências</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-top">
+        <img src="perfil.jpg.jpeg" alt="Foto de Caroline da Paz Araújo" class="avatar" />
+        <div>
+          <div class="tag mono">&lt; Desenvolvimento Front-end /&gt;</div>
+          <h1>Olá, eu sou<br />Caroline da Paz Araújo</h1>
         </div>
       </div>
-    </header>
+      <p class="subtitle">
+        Construindo interfaces organizadas, funcionais e acessíveis a partir dos projetos e desafios desenvolvidos no Programa Trilhas.
+      </p>
+      <div class="actions">
+        <a class="btn-primary" href="#projetos">Ver projetos</a>
+        <a class="btn-secondary" href="https://github.com/pazcarol43-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
 
-    <section id="sobre-mim">
-      <h2>Sobre mim</h2>
+    <section id="sobre" class="about">
+      <div class="kicker mono">&gt; DESENVOLVEDORA.PERFIL()</div>
+      <h2 class="mono">&lt; Sobre /&gt;</h2>
       <p>
-        Sou Caroline da Paz Araújo, participante do Programa Trilhas e em constante evolução na área de desenvolvimento web e tecnologia.
+        Sou Caroline da Paz Araújo, estudante e participante do Programa Trilhas, em constante evolução na área de tecnologia, organização e desenvolvimento de soluções digitais.
       </p>
       <p>
-        Tenho interesse em criar interfaces bem estruturadas, funcionais e acessíveis, unindo lógica de programação, organização e prática contínua com HTML, CSS, JavaScript, Git e GitHub.
+        No Programa Trilhas aprofundei conhecimentos em HTML, CSS, JavaScript, TypeScript, React e versionamento de código com Git e GitHub, aplicando lógica de programação e estruturando páginas e formulários na prática.
       </p>
       <p>
-        Meu objetivo profissional é crescer na área de desenvolvimento front-end, construindo projetos cada vez mais completos e úteis.
+        Busco evoluir continuamente em projetos que unam clareza, boa organização de código e experiências digitais úteis para quem utiliza.
       </p>
     </section>
 
-    <section id="meus-projetos">
-      <h2>Veja meus projetos</h2>
-      <p>Projetos e atividades desenvolvidos durante o percurso no Programa Trilhas.</p>
-      <div class="cards">
+    <section id="projetos">
+      <div class="kicker mono">&gt; REPOSITÓRIOS.SELECIONADOS()</div>
+      <h2 class="mono">&lt; Projetos /&gt;</h2>
+      <div class="grid">
         <article class="card">
-          <div>
-            <div class="card-banner">&lt; lógica &amp; trilhas /&gt;</div>
-            <h3>Atividades e Lógica de Programação</h3>
-            <p>Exercícios e projetos desenvolvidos ao longo das aulas e módulos do Programa Trilhas.</p>
-          </div>
-          <a href="https://github.com/pazcarol43-hub/atividades-programa-tilhas-" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
+          <h3>Portfólio Inicial (meu-portfolio)</h3>
+          <p>Primeira versão do portfólio desenvolvida durante o percurso.</p>
+          <a href="https://github.com/pazcarol43-hub/meu-portfolio" target="_blank" rel="noopener noreferrer">
+            github.com/pazcarol43-hub/meu-portfolio
+          </a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-banner">&lt; formulário /&gt;</div>
-            <h3>Formulário Trilhas</h3>
-            <p>Projeto prático de formulário desenvolvido durante o programa.</p>
-          </div>
-          <a href="https://github.com/mahoragaexe/formulario-trilhas" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
+          <h3>Formulário Trilhas (formulario-trilhas)</h3>
+          <p>Projeto prático de formulário desenvolvido no programa.</p>
+          <a href="https://github.com/mahoragaexe/formulario-trilhas" target="_blank" rel="noopener noreferrer">
+            github.com/mahoragaexe/formulario-trilhas
+          </a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-banner">&lt; portfólio /&gt;</div>
-            <h3>Portfólio Atualizado</h3>
-            <p>Versão publicada e atualizada do portfólio profissional no GitHub Pages.</p>
-          </div>
-          <a href="https://pazcarol43-hub.github.io/Portfolio_tilhas/" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Abrir portfólio</a>
+          <h3>Atividades do Programa Trilhas</h3>
+          <p>Repositório com exercícios e atividades realizadas ao longo do curso.</p>
+          <a href="https://github.com/pazcarol43-hub/atividades-programa-tilhas-" target="_blank" rel="noopener noreferrer">
+            github.com/pazcarol43-hub/atividades-programa-tilhas-
+          </a>
+        </article>
+
+        <article class="card">
+          <h3>Perfil no GitHub</h3>
+          <p>Espaço central com repositórios, histórico de commits e apresentações.</p>
+          <a href="https://github.com/pazcarol43-hub" target="_blank" rel="noopener noreferrer">
+            github.com/pazcarol43-hub
+          </a>
         </article>
       </div>
     </section>
 
-    <section id="certificados">
-      <h2>Certificados</h2>
-      <p>
-        Acesse a pasta com os meus certificados e comprovantes de conclusão clicando no botão abaixo (substitua o link pelo link da sua pasta do Google Drive, se desejar).
-      </p>
-      <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">Abrir pasta de certificados</a>
+    <section id="competencias">
+      <div class="kicker mono">&gt; STACK.ATUAL()</div>
+      <h2 class="mono">&lt; Competências /&gt;</h2>
+      <div class="skills">
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">TypeScript</span>
+        <span class="skill">React</span>
+        <span class="skill">Git &amp; GitHub</span>
+        <span class="skill">Lógica de Programação</span>
+      </div>
     </section>
-  </div>
+  </main>
+
+  <footer>
+    <p>Caroline da Paz Araújo — Programa Trilhas</p>
+  </footer>
 </body>
 </html>
