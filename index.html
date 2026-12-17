@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Primeiro Portfólio | Caroline da Paz Araújo</title>
+  <title>Caroline da Paz Araújo | Meu Primeiro Portfólio</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #4f46e5;
-      --primary-soft: #eef2ff;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
     }
 
     * {
@@ -27,195 +26,200 @@
       line-height: 1.6;
     }
 
-    .wrap {
-      max-width: 820px;
+    .container {
+      max-width: 920px;
       margin: 0 auto;
       padding: 36px 20px 64px;
     }
 
-    .topo {
-      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
+    .perfil-topo {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 32px;
     }
 
-    .foto {
-      width: 106px;
-      height: 106px;
+    .foto-perfil {
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--primary);
+      border: 3px solid var(--accent);
       flex-shrink: 0;
     }
 
     h1 {
-      margin: 0 0 4px;
-      font-size: 1.8rem;
+      margin: 0 0 6px;
+      font-size: 1.9rem;
     }
 
-    .papel {
+    .descricao {
       margin: 0 0 16px;
       color: var(--muted);
       font-size: 1rem;
     }
 
-    .acoes {
+    .botoes {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
     .btn {
+      display: inline-block;
       text-decoration: none;
-      padding: 9px 15px;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-size: 0.9rem;
       font-weight: 600;
+      font-size: 0.92rem;
     }
 
-    .btn-principal {
-      background: var(--primary);
-      color: #ffffff;
+    .btn-primario {
+      background: var(--accent);
+      color: #0f172a;
     }
 
-    .btn-claro {
-      background: #ffffff;
+    .btn-secundario {
+      background: #0f172a;
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .bloco {
-      background: var(--card);
+    section {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 24px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     h2 {
-      margin: 0 0 12px;
-      font-size: 1.3rem;
-      color: var(--primary);
+      margin: 0 0 14px;
+      font-size: 1.4rem;
     }
 
     p {
-      margin: 0 0 12px;
       color: var(--muted);
+      margin: 0 0 12px;
     }
 
-    .lista-projetos {
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
     }
 
-    .item-projeto {
+    .card {
+      background: #0f172a;
       border: 1px solid var(--border);
-      background: var(--bg);
       border-radius: 12px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .selo {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .item-projeto h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .item-projeto p {
-      margin: 0;
-      font-size: 0.88rem;
-    }
-
-    .link-acao {
-      align-self: flex-start;
-      text-decoration: none;
-      background: var(--primary);
-      color: #ffffff;
-      padding: 8px 13px;
+    .card-banner {
+      width: 100%;
+      height: 110px;
       border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topo">
-      <img src="perfil.jpg.jpeg" alt="Foto de Caroline da Paz Araújo" class="foto" />
+  <div class="container">
+    <header class="perfil-topo">
+      <img src="perfil.jpg.jpeg" alt="Foto de Caroline da Paz Araújo" class="foto-perfil" />
       <div>
         <h1>Caroline da Paz Araújo</h1>
-        <p class="papel">Desenvolvedor Front-end no Programa Trilhas</p>
-        <div class="acoes">
-          <a href="#sobre-mim" class="btn btn-principal">Sobre mim</a>
-          <a href="#veja-meus-projetos" class="btn btn-claro">Veja meus projetos</a>
-          <a href="#veja-meus-certificados" class="btn btn-claro">Veja meus certificados</a>
+        <p class="descricao">Desenvolvedor Front-end no Programa Trilhas</p>
+        <div class="botoes">
+          <a href="#sobre-mim" class="btn btn-primario">Sobre mim</a>
+          <a href="#meus-projetos" class="btn btn-secundario">Veja meus projetos</a>
+          <a href="#certificados" class="btn btn-secundario">Veja meus certificados</a>
         </div>
       </div>
     </header>
 
-    <section id="sobre-mim" class="bloco">
+    <section id="sobre-mim">
       <h2>Sobre mim</h2>
       <p>
-        Este foi o meu primeiro portfólio criado no Programa Trilhas para praticar estruturação de páginas e apresentar o início da minha jornada na tecnologia.
+        Sou Caroline da Paz Araújo, participante do Programa Trilhas e em constante evolução na área de desenvolvimento web e tecnologia.
       </p>
       <p>
-        Comecei a explorar desenvolvimento web com foco em organização, clareza visual e prática contínua, com o objetivo de evoluir na área front-end e construir aplicações cada vez mais úteis.
+        Tenho interesse em criar interfaces bem estruturadas, funcionais e acessíveis, unindo lógica de programação, organização e prática contínua com HTML, CSS, JavaScript, Git e GitHub.
+      </p>
+      <p>
+        Meu objetivo profissional é crescer na área de desenvolvimento front-end, construindo projetos cada vez mais completos e úteis.
       </p>
     </section>
 
-    <section id="veja-meus-projetos" class="bloco">
+    <section id="meus-projetos">
       <h2>Veja meus projetos</h2>
-      <p>Primeiros registros e atividades da fase inicial do programa.</p>
-      <div class="lista-projetos">
-        <article class="item-projeto">
+      <p>Projetos e atividades desenvolvidos durante o percurso no Programa Trilhas.</p>
+      <div class="cards">
+        <article class="card">
           <div>
-            <span class="selo">Desafio 1</span>
-            <h3>Meu Primeiro Portfólio</h3>
-            <p>Página inicial desenvolvida para treinar estrutura, layout e botões de navegação.</p>
+            <div class="card-banner">&lt; lógica &amp; trilhas /&gt;</div>
+            <h3>Atividades e Lógica de Programação</h3>
+            <p>Exercícios e projetos desenvolvidos ao longo das aulas e módulos do Programa Trilhas.</p>
           </div>
-          <a href="https://github.com/pazcarol43-hub/meu-portfolio" target="_blank" rel="noopener noreferrer" class="link-acao">Abrir projeto</a>
+          <a href="https://github.com/pazcarol43-hub/atividades-programa-tilhas-" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
         </article>
 
-        <article class="item-projeto">
+        <article class="card">
           <div>
-            <span class="selo">Prática Inicial</span>
-            <h3>Exercícios do Programa Trilhas</h3>
-            <p>Repositório com as primeiras atividades e práticas de lógica e código.</p>
+            <div class="card-banner">&lt; formulário /&gt;</div>
+            <h3>Formulário Trilhas</h3>
+            <p>Projeto prático de formulário desenvolvido durante o programa.</p>
           </div>
-          <a href="https://github.com/pazcarol43-hub/atividades-programa-tilhas-" target="_blank" rel="noopener noreferrer" class="link-acao">Abrir projeto</a>
+          <a href="https://github.com/mahoragaexe/formulario-trilhas" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-banner">&lt; portfólio /&gt;</div>
+            <h3>Portfólio Atualizado</h3>
+            <p>Versão publicada e atualizada do portfólio profissional no GitHub Pages.</p>
+          </div>
+          <a href="https://pazcarol43-hub.github.io/Portfolio_tilhas/" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Abrir portfólio</a>
         </article>
       </div>
     </section>
 
-    <section id="veja-meus-certificados" class="bloco">
-      <h2>Veja meus certificados</h2>
+    <section id="certificados">
+      <h2>Certificados</h2>
       <p>
-        Espaço reservado para reunir os meus certificados e comprovantes de conclusão (podes trocar o link abaixo pelo da tua pasta do Google Drive quando quiseres).
+        Acesse a pasta com os meus certificados e comprovantes de conclusão clicando no botão abaixo (substitua o link pelo link da sua pasta do Google Drive, se desejar).
       </p>
-      <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-principal">Ver certificados</a>
+      <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">Abrir pasta de certificados</a>
     </section>
   </div>
 </body>
