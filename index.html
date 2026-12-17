@@ -1,28 +1,218 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6d5dfc">
-<title>Caroline da Paz Araújo | Portfólio</title>
-<style>
-:root{--bg:#0b1020;--panel:#141b31;--text:#f5f6ff;--muted:#b9c0d8;--accent:#a797ff;--accent2:#67e8f9}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,90%);margin:auto}header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.logo{font-weight:800;letter-spacing:.4px;font-size:1.15rem}.logo span{color:var(--accent)}nav{display:flex;gap:12px;color:var(--muted);font-size:.95rem;flex-wrap:wrap}nav a{padding:9px 13px;border:1px solid #303754;border-radius:12px;transition:.2s}nav a:hover{color:white;border-color:var(--accent);background:#1a2038}.hero{padding:100px 0 90px;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:48px;min-height:70vh}.tag{display:inline-block;border:1px solid #353c5a;background:#171d35;padding:7px 13px;border-radius:99px;color:var(--accent2);font-size:.86rem}.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:-2px;margin:22px 0}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);font-size:1.1rem;max-width:620px}.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 19px;border-radius:12px;font-weight:700;border:1px solid #454c70;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--accent);color:#111329;border-color:var(--accent)}.avatar{width:min(290px,75vw);aspect-ratio:1;border-radius:35% 65% 60% 40% / 40% 40% 60% 60%;background:linear-gradient(135deg,#9b8cff,#67e8f9);display:grid;place-items:center;margin:auto;box-shadow:0 25px 80px #6d5dfc30}.avatar div{width:88%;height:88%;border-radius:inherit;background:var(--panel);display:grid;place-items:center;font-size:5rem;font-weight:900;letter-spacing:-5px;color:var(--accent)}section{padding:72px 0}.section-title{font-size:2rem;margin:0 0 12px}.lead{color:var(--muted);max-width:760px}.about{background:#0e1528;border-block:1px solid #202945;padding:45px;border-radius:20px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.card{background:var(--panel);border:1px solid #28314e;border-radius:18px;padding:24px}.card .icon{font-size:1.7rem}.card h3{margin:12px 0 7px}.card p{color:var(--muted);margin:0}.small{font-size:.9rem;color:var(--muted)}footer{padding:28px 0;color:var(--muted);font-size:.9rem;border-top:1px solid #202945;margin-top:50px}@media(max-width:720px){header{align-items:flex-start;flex-direction:column}nav{gap:8px}nav a{font-size:.85rem;padding:8px 10px}.hero{grid-template-columns:1fr;padding:65px 0;gap:35px}.avatar{grid-row:1;width:190px}.hero h1{letter-spacing:-1px}.grid{grid-template-columns:1fr}.about{padding:28px 22px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caroline da Paz Araújo | Meu Primeiro Portfólio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .perfil-topo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .foto-perfil {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+    }
+
+    .descricao {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-primario {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-secundario {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1e293b;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header><a class="logo" href="#inicio">Caroline<span>.</span></a><nav aria-label="Navegação principal"><a href="#sobre">Sobre mim</a><a href="#projetos">Veja meus projetos</a><a href="#certificados">Acesse meus certificados</a></nav></header>
-<main>
-<section class="hero" id="inicio">
-<div><span class="tag">Estudante de Gestão Financeira</span><h1>Olá, sou<br><span>Caroline da Paz Araújo.</span></h1><p>Estou construindo minha trajetória profissional, desenvolvendo conhecimentos e habilidades para transformar objetivos em resultados.</p><div class="buttons"><a class="btn primary" href="#sobre">Sobre mim ↓</a><a class="btn" href="#projetos">Veja meus projetos ↗</a></div></div>
-<div class="avatar" aria-label="Monograma Caroline"><div>CP</div></div>
-</section>
-<section class="about" id="sobre"><h2 class="section-title">Sobre mim</h2><p class="lead">Atualmente estou no 2 período de gestão financeira e tenho interesse em aprender, desenvolver novas habilidades e ampliar meus conhecimentos.</p></section>
-<section id="projetos"><h2 class="section-title">Veja meus projetos</h2><p class="lead">Aqui você poderá conhecer meus projetos, atividades e trabalhos desenvolvidos durante minha jornada acadêmica e profissional.</p><div class="grid"><article class="card"><div class="icon">📁</div><h3>Meus projetos</h3><p>Consulte os projetos e trabalhos que compartilho no meu GitHub.</p><p style="margin-top:18px"><a class="btn primary" href="https://github.com/pazcarol43-hub?tab=repositories" target="_blank" rel="noopener">Ver projetos ↗</a></p></article><article class="card"><div class="icon">💡</div><h3>Aprendizado na prática</h3><p>Espaço para apresentar atividades, ideias e conhecimentos que estou desenvolvendo.</p></article><article class="card"><div class="icon">📈</div><h3>Minha evolução</h3><p>Novos projetos serão adicionados conforme avanço nos estudos e experiências.</p></article></div></section>
-<section id="certificados"><h2 class="section-title">Acesse meus certificados</h2><p class="lead">Reúna aqui seus certificados de cursos, capacitações e atividades complementares.</p><div class="grid"><article class="card"><div class="icon">🎓</div><h3>Certificados</h3><p>Veja os certificados que estiverem disponíveis no meu GitHub.</p><p style="margin-top:18px"><a class="btn primary" href="https://github.com/pazcarol43-hub?tab=repositories" target="_blank" rel="noopener">Acessar certificados ↗</a></p></article></div><p class="small">Observação: para exibir certificados específicos diretamente nesta página, adicione os arquivos ou links dos certificados ao repositório.</p></section>
-</main>
-<footer>© 2026 Caroline da Paz Araújo · Portfólio pessoal</footer>
-</div>
+  <div class="container">
+    <header class="perfil-topo">
+      <img src="perfil.jpg.jpeg" alt="Foto de Caroline da Paz Araújo" class="foto-perfil" />
+      <div>
+        <h1>Caroline da Paz Araújo</h1>
+        <p class="descricao">Desenvolvedor Front-end no Programa Trilhas</p>
+        <div class="botoes">
+          <a href="#sobre-mim" class="btn btn-primario">Sobre mim</a>
+          <a href="#meus-projetos" class="btn btn-secundario">Veja meus projetos</a>
+          <a href="#certificados" class="btn btn-secundario">Veja meus certificados</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="sobre-mim">
+      <h2>Sobre mim</h2>
+      <p>
+        Sou Caroline da Paz Araújo, participante do Programa Trilhas e em constante evolução na área de desenvolvimento web e tecnologia.
+      </p>
+      <p>
+        Tenho interesse em criar interfaces bem estruturadas, funcionais e acessíveis, unindo lógica de programação, organização e prática contínua com HTML, CSS, JavaScript, Git e GitHub.
+      </p>
+      <p>
+        Meu objetivo profissional é crescer na área de desenvolvimento front-end, construindo projetos cada vez mais completos e úteis.
+      </p>
+    </section>
+
+    <section id="meus-projetos">
+      <h2>Veja meus projetos</h2>
+      <p>Projetos e atividades desenvolvidos durante o percurso no Programa Trilhas.</p>
+      <div class="cards">
+        <article class="card">
+          <div>
+            <img src="perfil.jpg.jpeg" alt="Capa do projeto Atividades do Programa Trilhas" class="card-img" />
+            <h3>Atividades e Lógica de Programação</h3>
+            <p>Exercícios e projetos desenvolvidos ao longo das aulas e módulos do Programa Trilhas.</p>
+          </div>
+          <a href="https://github.com/pazcarol43-hub/atividades-programa-tilhas-" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <img src="perfil.jpg.jpeg" alt="Capa do projeto Formulário Trilhas" class="card-img" />
+            <h3>Formulário Trilhas</h3>
+            <p>Projeto prático de formulário desenvolvido durante o programa.</p>
+          </div>
+          <a href="https://github.com/mahoragaexe/formulario-trilhas" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <img src="perfil.jpg.jpeg" alt="Capa do portfólio publicado" class="card-img" />
+            <h3>Portfólio Atualizado</h3>
+            <p>Versão publicada e atualizada do portfólio profissional no GitHub Pages.</p>
+          </div>
+          <a href="https://pazcarol43-hub.github.io/Portfolio_tilhas/" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Abrir portfólio</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificados">
+      <h2>Certificados</h2>
+      <p>
+        Acesse a pasta com os meus certificados e comprovantes de conclusão clicando no botão abaixo (substitua o link pelo link da sua pasta do Google Drive, se desejar).
+      </p>
+      <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">Abrir pasta de certificados</a>
+    </section>
+  </div>
 </body>
 </html>
