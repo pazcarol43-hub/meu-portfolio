@@ -1,226 +1,491 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caroline da Paz Araújo | Meu Primeiro Portfólio</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Caroline da Paz | Portfólio</title>
+  <meta name="claude:search" content="Portfólio profissional de uma desenvolvedora front-end em formação com formação em administração e gestão financeira. Traz apresentação, projetos com links para o GitHub, um laboratório com demonstrações interativas de validação de CPF e cálculo de saldo, trajetória, competências, currículo e contato. Visual editorial claro, branco e preto com acento carmim, foto em moldura em arco e animações suaves.">
+  <meta name="description" content="Caroline da Paz Araújo — desenvolvedora front-end em formação no Programa Trilhas, estudante de Administração (UEMA) e Gestão Financeira. Projetos, laboratório de código, trajetória e currículo.">
+  <meta name="author" content="Caroline da Paz Araújo">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d0d" media="(prefers-color-scheme: dark)">
 
-    * {
-      box-sizing: border-box;
-    }
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Caroline da Paz | Desenvolvedora Front-end">
+  <meta property="og:description" content="Interfaces organizadas, precisas e acessíveis — do balanço ao código.">
+  <meta property="og:image" content="https://pazcarol43-hub.github.io/meu-portfolio/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/caroline-avatar.jpg">
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 
-    .perfil-topo {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 32px;
-    }
+  <script>
+    /* Tema salvo antes da pintura, para não piscar */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('cp-tema');
+        if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 
-    .foto-perfil {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      flex-shrink: 0;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.9rem;
-    }
-
-    .descricao {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .botoes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .btn-primario {
-      background: var(--accent);
-      color: #0f172a;
-    }
-
-    .btn-secundario {
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.4rem;
-    }
-
-    p {
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .card {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .card-banner {
-      width: 100%;
-      height: 110px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 0.9rem;
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Caroline da Paz Araújo",
+    "jobTitle": "Desenvolvedora Front-end",
+    "url": "https://pazcarol43-hub.github.io/meu-portfolio/",
+    "sameAs": ["https://github.com/pazcarol43-hub", "http://lattes.cnpq.br/5405630902638108"],
+    "email": "mailto:Pazcarol43@gmail.com",
+    "knowsAbout": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Git", "Administração", "Gestão Financeira"]
+  }
+  </script>
 </head>
 <body>
-  <div class="container">
-    <header class="perfil-topo">
-      <img src="perfil.jpg.jpeg" alt="Foto de Caroline da Paz Araújo" class="foto-perfil" />
-      <div>
-        <h1>Caroline da Paz Araújo</h1>
-        <p class="descricao">Desenvolvedor Front-end no Programa Trilhas</p>
-        <div class="botoes">
-          <a href="#sobre-mim" class="btn btn-primario">Sobre mim</a>
-          <a href="#meus-projetos" class="btn btn-secundario">Veja meus projetos</a>
-          <a href="#certificados" class="btn btn-secundario">Veja meus certificados</a>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark"><span>C</span><span>P</span></div>
+    <div class="loader-bar"><i></i></div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em>Ver</em></span></div>
+
+  <!-- ============ NAVEGAÇÃO ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="brand" href="#topo" aria-label="Início — Caroline da Paz">
+        <span class="brand-mark">CP</span>
+        <span class="brand-name">Caroline da Paz</span>
+      </a>
+      <nav class="nav-links" aria-label="Seções">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="tema" type="button" aria-label="Alternar tema claro e escuro">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+        <a class="btn btn-sm btn-ink magnetic" href="assets/curriculo-caroline-da-paz.pdf" download>Currículo</a>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav aria-label="Menu móvel">
+      <a href="#sobre"><small>Sobre</small>Quem sou</a>
+      <a href="#projetos"><small>Projetos</small>O que construí</a>
+      <a href="#laboratorio"><small>Laboratório</small>Código ao vivo</a>
+      <a href="#trajetoria"><small>Trajetória</small>Meu caminho</a>
+      <a href="#contato"><small>Contato</small>Vamos conversar</a>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn btn-accent" href="assets/curriculo-caroline-da-paz.pdf" download>Baixar currículo (PDF)</a>
+      <div class="menu-social">
+        <a href="https://github.com/pazcarol43-hub" target="_blank" rel="noopener">GitHub</a>
+        <a href="http://lattes.cnpq.br/5405630902638108" target="_blank" rel="noopener">Lattes</a>
+        <a data-contato-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero band" id="topo">
+      <div class="hero-grid wrap">
+        <div class="hero-text">
+          <p class="status" data-reveal><span class="pulse"></span> Aberta a oportunidades em front-end</p>
+          <h1 class="hero-title" aria-label="Caroline da Paz">
+            <span class="line"><span class="split">Caroline</span></span>
+            <span class="line"><span class="split serif">da Paz</span></span>
+          </h1>
+          <p class="hero-role" data-reveal>Desenvolvedora front-end em formação, com o olhar atento de quem vem da gestão financeira.</p>
+          <p class="hero-lead" data-reveal>Crio interfaces organizadas, precisas e acessíveis — do tipo em que cada campo tem regra, cada número fecha e cada pessoa entende o que fazer.</p>
+          <div class="hero-cta" data-reveal>
+            <a class="btn btn-accent magnetic" href="#projetos">Ver projetos
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a class="btn btn-ghost magnetic" href="assets/curriculo-caroline-da-paz.pdf" download>Baixar currículo</a>
+          </div>
+          <ul class="hero-meta" data-reveal>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Maranhão, Brasil</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg>Programa Trilhas · 2026</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="arch-bg" aria-hidden="true"></div>
+          <figure class="arch" data-parallax="0.06">
+            <picture>
+              <source srcset="assets/img/caroline.webp" type="image/webp">
+              <img src="assets/img/caroline.jpg" alt="Retrato de Caroline da Paz Araújo, de óculos e blazer preto" width="1000" height="1136" fetchpriority="high">
+            </picture>
+          </figure>
+          <div class="float-card fc-1" aria-hidden="true">
+            <span class="fc-label">Trilha</span>
+            <strong>Desenvolvimento Front-end</strong>
+            <span class="fc-sub">Programa Trilhas · Inova Maranhão</span>
+          </div>
+          <div class="float-card fc-2" aria-hidden="true">
+            <code><span class="f">validarCpf</span>()</code>
+            <span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>válido</span>
+          </div>
         </div>
       </div>
-    </header>
 
-    <section id="sobre-mim">
-      <h2>Sobre mim</h2>
-      <p>
-        Sou Caroline da Paz Araújo, participante do Programa Trilhas e em constante evolução na área de desenvolvimento web e tecnologia.
-      </p>
-      <p>
-        Tenho interesse em criar interfaces bem estruturadas, funcionais e acessíveis, unindo lógica de programação, organização e prática contínua com HTML, CSS, JavaScript, Git e GitHub.
-      </p>
-      <p>
-        Meu objetivo profissional é crescer na área de desenvolvimento front-end, construindo projetos cada vez mais completos e úteis.
-      </p>
+      <a class="scroll-hint" href="#sobre" aria-label="Rolar para a seção Sobre"><span></span></a>
     </section>
 
-    <section id="meus-projetos">
-      <h2>Veja meus projetos</h2>
-      <p>Projetos e atividades desenvolvidos durante o percurso no Programa Trilhas.</p>
-      <div class="cards">
-        <article class="card">
-          <div>
-            <div class="card-banner">&lt; lógica &amp; trilhas /&gt;</div>
-            <h3>Atividades e Lógica de Programação</h3>
-            <p>Exercícios e projetos desenvolvidos ao longo das aulas e módulos do Programa Trilhas.</p>
-          </div>
-          <a href="https://github.com/pazcarol43-hub/atividades-programa-tilhas-" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
-        </article>
+    <!-- ============ FAIXA DE TECNOLOGIAS ============ -->
+    <div class="marquee" aria-label="Tecnologias: HTML, CSS, JavaScript, TypeScript, React, Git, GitHub, Figma, Design responsivo, Acessibilidade">
+      <div class="marquee-track" aria-hidden="true">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Git &amp; GitHub</span><span>Figma</span><span>Design responsivo</span><span>Acessibilidade</span><span>GitHub Pages</span>
+      </div>
+    </div>
 
-        <article class="card">
-          <div>
-            <div class="card-banner">&lt; formulário /&gt;</div>
-            <h3>Formulário Trilhas</h3>
-            <p>Projeto prático de formulário desenvolvido durante o programa.</p>
-          </div>
-          <a href="https://github.com/mahoragaexe/formulario-trilhas" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Ver no GitHub</a>
-        </article>
+    <!-- ============ SOBRE ============ -->
+    <section class="band sobre" id="sobre">
+      <div class="wrap sobre-grid">
+        <div class="sobre-head">
+          <p class="kicker" data-reveal>Sobre mim</p>
+          <h2 class="h-xl" data-reveal>Do balanço<br><span class="serif">ao código.</span></h2>
+        </div>
+        <div class="sobre-body">
+          <p class="lead" data-reveal>Sou Caroline da Paz Araújo, estudante de Administração na UEMA e de Gestão Financeira, e participante do Programa Trilhas na trilha de Desenvolvimento Front-end.</p>
+          <p data-reveal>Na administração e nas finanças aprendi que todo número precisa fechar e que a organização é o que separa o caos de uma boa decisão. Levo esse mesmo cuidado para o código: estruturo antes de construir, valido cada dado e penso em quem vai usar a tela do outro lado.</p>
+          <p data-reveal>Hoje também atuo como secretária escolar na rede municipal de educação, onde lido diariamente com documentos, prazos e pessoas. É ali que nasce minha vontade de criar soluções digitais que simplifiquem rotinas reais — e é para isso que sigo evoluindo, projeto após projeto.</p>
+        </div>
+      </div>
 
-        <article class="card">
-          <div>
-            <div class="card-banner">&lt; portfólio /&gt;</div>
-            <h3>Portfólio Atualizado</h3>
-            <p>Versão publicada e atualizada do portfólio profissional no GitHub Pages.</p>
-          </div>
-          <a href="https://pazcarol43-hub.github.io/Portfolio_tilhas/" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Abrir portfólio</a>
+      <div class="wrap pilares snap" data-snap="pilares">
+        <article class="pilar" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="6"/><path d="M8 19h32M19 19v21"/></svg>
+          <h3>Organização</h3>
+          <p>Estrutura clara de arquivos, componentes e conteúdo. Como numa planilha bem montada, tudo tem seu lugar.</p>
+        </article>
+        <article class="pilar" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="1.6"/></svg>
+          <h3>Precisão</h3>
+          <p>Validações, regras de negócio e atenção aos detalhes — do dígito verificador de um CPF ao alinhamento de um botão.</p>
+        </article>
+        <article class="pilar" data-reveal>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="17" r="6"/><circle cx="32" cy="19" r="5"/><path d="M7 38c1.5-7 6-10 11-10s9.5 3 11 10M28 29.5c1.3-.4 2.6-.5 4-.5 4.3 0 7.7 2.7 9 9"/></svg>
+          <h3>Pessoas</h3>
+          <p>Experiência com atendimento ao público me ensinou a pensar em quem usa. Interfaces boas são as que ninguém precisa explicar.</p>
         </article>
       </div>
     </section>
 
-    <section id="certificados">
-      <h2>Certificados</h2>
-      <p>
-        Acesse a pasta com os meus certificados e comprovantes de conclusão clicando no botão abaixo (substitua o link pelo link da sua pasta do Google Drive, se desejar).
-      </p>
-      <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">Abrir pasta de certificados</a>
+    <!-- ============ PROJETOS ============ -->
+    <section class="band projetos" id="projetos">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker" data-reveal>Projetos</p>
+            <h2 class="h-xl" data-reveal>O que eu <span class="serif">construí.</span></h2>
+          </div>
+          <p class="sec-note" data-reveal>Trabalhos desenvolvidos no Programa Trilhas — do protótipo no Figma ao código publicado no GitHub.</p>
+        </div>
+
+        <!-- Destaque -->
+        <article class="case" data-reveal data-cursor>
+          <div class="case-media">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>formulario-trilhas / index.html</span></div>
+              <img src="assets/img/projeto-formulario.jpg" alt="Tela do Formulário de Inscrição do Programa Trilhas, com campos à esquerda e ilustração em fundo azul à direita" loading="lazy" width="1200" height="750">
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-tag">Destaque · Desafio Front-end</p>
+            <h3>Formulário de Inscrição — Programa Trilhas</h3>
+            <p>Página de inscrição construída a partir de um protótipo no Figma, com validação completa em JavaScript antes do envio e mensagens de erro claras abaixo de cada campo.</p>
+            <ul class="checks">
+              <li>CPF validado pelos dois dígitos verificadores, não só pelo formato</li>
+              <li>Data de nascimento conferida no calendário e bloqueada para datas futuras</li>
+              <li>E-mail e telefone com DDD verificados em tempo real</li>
+              <li>Layout responsivo fiel ao protótipo do Figma</li>
+            </ul>
+            <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Figma</li></ul>
+            <div class="case-links">
+              <a class="btn btn-ink magnetic" href="https://github.com/mahoragaexe/formulario-trilhas" target="_blank" rel="noopener">Ver código
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="link-u" href="#laboratorio">Testar a validação aqui</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="cards snap" data-snap="cards">
+          <article class="card" data-reveal data-cursor>
+            <div class="card-media code-media" aria-hidden="true">
+              <div class="code-win">
+                <div class="code-bar"><i></i><i></i><i></i><span>logica-Javascript.js</span></div>
+<pre><code><span class="c">// Condicionais e cálculo simples</span>
+<span class="k">function</span> <span class="f">verificarSaldo</span>(saldoAtual, gasto) {
+  <span class="k">const</span> saldoRestante = saldoAtual - gasto;
+  <span class="k">if</span> (saldoRestante &gt;= <span class="n">0</span>) {
+    <span class="k">return</span> <span class="s">`Saldo disponível: R$ ...`</span>;
+  }
+  <span class="k">return</span> <span class="s">`Atenção: gasto excede ...`</span>;
+}</code></pre>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>Atividades do Programa Trilhas</h3>
+              <p>Exercícios dos módulos: lógica com JavaScript, uma página interativa com HTML, CSS e JS e um componente React tipado com TypeScript.</p>
+              <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>React</li></ul>
+              <a class="link-u" href="https://github.com/pazcarol43-hub/atividades-programa-tilhas-" target="_blank" rel="noopener">Ver no GitHub</a>
+            </div>
+          </article>
+
+          <article class="card" data-reveal data-cursor>
+            <div class="card-media shot-media" aria-hidden="true">
+              <img src="assets/img/projeto-portfolio.jpg" alt="" loading="lazy" width="1200" height="750">
+            </div>
+            <div class="card-body">
+              <h3>Este portfólio</h3>
+              <p>Site pessoal sem frameworks: tema claro e escuro, animações que respeitam a preferência por menos movimento, demonstrações interativas e foco em acessibilidade.</p>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+              <a class="link-u" href="https://github.com/pazcarol43-hub/meu-portfolio" target="_blank" rel="noopener">Ver no GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
+
+    <!-- ============ LABORATÓRIO ============ -->
+    <section class="band lab" id="laboratorio">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker" data-reveal>Laboratório</p>
+            <h2 class="h-xl" data-reveal>Código que roda <span class="serif">aqui mesmo.</span></h2>
+          </div>
+          <p class="sec-note" data-reveal>A mesma lógica dos meus projetos, funcionando ao vivo. Experimente digitar.</p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- CPF -->
+          <article class="lab-card" data-reveal>
+            <header>
+              <h3>Validador de CPF</h3>
+              <p>Do Formulário de Inscrição: confere formato e os dois dígitos verificadores.</p>
+            </header>
+            <label class="field" for="cpf-demo">
+              <span>CPF</span>
+              <input id="cpf-demo" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00">
+            </label>
+            <ol class="steps" id="cpf-steps">
+              <li data-step="len"><i></i>Tem 11 dígitos numéricos</li>
+              <li data-step="rep"><i></i>Não é uma sequência repetida</li>
+              <li data-step="d1"><i></i>1º dígito verificador confere <b class="calc"></b></li>
+              <li data-step="d2"><i></i>2º dígito verificador confere <b class="calc"></b></li>
+            </ol>
+            <div class="lab-foot">
+              <p class="verdict" id="cpf-verdict" aria-live="polite">Digite um CPF para começar.</p>
+              <button class="btn btn-sm btn-ghost" id="cpf-gerar" type="button">Gerar CPF de teste</button>
+            </div>
+          </article>
+
+          <!-- Saldo -->
+          <article class="lab-card" data-reveal>
+            <header>
+              <h3>Calculadora de saldo</h3>
+              <p>Das atividades de lógica: a função <code>verificarSaldo()</code> com uma camada visual.</p>
+            </header>
+            <div class="two">
+              <label class="field" for="saldo-demo">
+                <span>Saldo atual (R$)</span>
+                <input id="saldo-demo" type="number" inputmode="decimal" min="0" step="0.01" value="250">
+              </label>
+              <label class="field" for="gasto-demo">
+                <span>Gasto (R$)</span>
+                <input id="gasto-demo" type="number" inputmode="decimal" min="0" step="0.01" value="85.50">
+              </label>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="meter-bar"><i id="meter-fill"></i></div>
+              <div class="meter-scale"><span>R$ 0</span><span id="meter-max">R$ 250,00</span></div>
+            </div>
+            <div class="figs">
+              <div><span>Saldo restante</span><strong id="fig-resto">R$ 164,50</strong></div>
+              <div><span>Do saldo comprometido</span><strong id="fig-pct">34%</strong></div>
+            </div>
+            <div class="lab-foot">
+              <p class="verdict" id="saldo-verdict" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRAJETÓRIA ============ -->
+    <section class="band trajetoria" id="trajetoria">
+      <div class="wrap traj-grid">
+        <div class="traj-head">
+          <p class="kicker" data-reveal>Trajetória</p>
+          <h2 class="h-xl" data-reveal>Meu <span class="serif">caminho.</span></h2>
+          <p class="sec-note" data-reveal>Duas graduações em gestão e experiência no atendimento ao público, agora somadas ao desenvolvimento web.</p>
+        </div>
+
+        <ol class="timeline" id="timeline">
+          <li class="tl-line" aria-hidden="true"><i id="tl-fill"></i></li>
+          <li class="tl-item" data-reveal>
+            <span class="tl-when">2026</span>
+            <h3>Programa Trilhas · Inova Maranhão</h3>
+            <p class="tl-org">Trilha Desenvolvimento Front-end</p>
+            <p>Formação prática em HTML, CSS, JavaScript, TypeScript, React, Git e GitHub, com desafios a partir de protótipos no Figma e publicação de projetos.</p>
+          </li>
+          <li class="tl-item" data-reveal>
+            <span class="tl-when">2026 — hoje</span>
+            <h3>Secretária Escolar</h3>
+            <p class="tl-org">Secretaria Municipal de Educação (SEMED) · Servidora pública</p>
+            <p>Gestão de documentação e registros escolares, organização de processos administrativos e atendimento à comunidade escolar.</p>
+          </li>
+          <li class="tl-item" data-reveal>
+            <span class="tl-when">2026 — em andamento</span>
+            <h3>Graduação em Administração</h3>
+            <p class="tl-org">Universidade Estadual do Maranhão (UEMA)</p>
+            <p>Gestão de pessoas, processos e organizações — visão de negócio para entender o problema antes de construir a solução.</p>
+          </li>
+          <li class="tl-item" data-reveal>
+            <span class="tl-when">Em andamento</span>
+            <h3>Graduação em Gestão Financeira</h3>
+            <p class="tl-org">Ensino superior</p>
+            <p>Planejamento, análise e controle financeiro — base para pensar dados, regras e decisões com rigor.</p>
+          </li>
+          <li class="tl-item" data-reveal>
+            <span class="tl-when">2015 — 2017</span>
+            <h3>Ensino Médio</h3>
+            <p class="tl-org">Centro de Ensino Newton Neves</p>
+          </li>
+          <li class="tl-item tl-next" data-reveal>
+            <span class="tl-when">Próximo capítulo</span>
+            <h3>Minha primeira oportunidade em front-end</h3>
+            <p>Estágio ou vaga júnior onde eu possa aprender com um time e entregar interfaces que facilitem a vida das pessoas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COMPETÊNCIAS ============ -->
+    <section class="band skills" id="competencias">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker" data-reveal>Competências</p>
+            <h2 class="h-xl" data-reveal>Minha <span class="serif">caixa de ferramentas.</span></h2>
+          </div>
+          <p class="sec-note legend" data-reveal><span class="dot solid"></span>Uso no dia a dia <span class="dot hollow"></span>Em aprofundamento</p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill" data-reveal>
+            <h3>Front-end</h3>
+            <ul><li class="on">HTML5 semântico</li><li class="on">CSS3 · Flexbox e Grid</li><li class="on">JavaScript</li><li class="on">Design responsivo</li><li class="on">Validação de formulários</li><li>Acessibilidade web</li></ul>
+          </article>
+          <article class="skill" data-reveal>
+            <h3>Em evolução</h3>
+            <ul><li>TypeScript</li><li>React</li><li>Componentização</li><li>Consumo de APIs</li></ul>
+          </article>
+          <article class="skill" data-reveal>
+            <h3>Ferramentas</h3>
+            <ul><li class="on">Git e GitHub</li><li class="on">GitHub Pages</li><li class="on">VS Code</li><li class="on">Figma (leitura de protótipos)</li></ul>
+          </article>
+          <article class="skill" data-reveal>
+            <h3>Gestão</h3>
+            <ul><li class="on">Administração</li><li class="on">Gestão financeira</li><li class="on">Gestão documental</li><li class="on">Atendimento ao público</li><li class="on">Organização e prazos</li><li class="on">Excel e planilhas</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CURRÍCULO ============ -->
+    <section class="band cv" id="curriculo">
+      <div class="wrap cv-grid">
+        <div class="cv-text">
+          <p class="kicker" data-reveal>Currículo</p>
+          <h2 class="h-xl" data-reveal>Tudo em <span class="serif">uma página.</span></h2>
+          <p data-reveal>Formação, experiência, projetos e competências em um PDF objetivo, pronto para processos seletivos.</p>
+          <div class="hero-cta" data-reveal>
+            <a class="btn btn-accent magnetic" href="assets/curriculo-caroline-da-paz.pdf" download>Baixar PDF
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+            </a>
+            <a class="btn btn-ghost-light magnetic" href="http://lattes.cnpq.br/5405630902638108" target="_blank" rel="noopener">Currículo Lattes</a>
+          </div>
+        </div>
+        <a class="cv-paper" href="assets/curriculo-caroline-da-paz.pdf" target="_blank" rel="noopener" data-reveal data-cursor aria-label="Abrir currículo em PDF">
+          <img src="assets/img/curriculo-preview.jpg" alt="Prévia da primeira página do currículo de Caroline da Paz" loading="lazy" width="900" height="1273">
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="band contato" id="contato">
+      <div class="wrap">
+        <p class="kicker" data-reveal>Contato</p>
+        <h2 class="h-huge" data-reveal>Vamos <span class="serif">conversar?</span></h2>
+        <p class="contato-lead" data-reveal>Estou em busca da minha primeira oportunidade em desenvolvimento front-end. Se você tem uma vaga, um projeto ou só quer trocar uma ideia, será um prazer.</p>
+
+        <ul class="contact-list" data-reveal>
+          <li data-contato="email" hidden>
+            <a class="contact-row" data-href="mailto:{v}" href="#"><span>E-mail</span><strong data-text="{v}"></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <button class="copy" type="button" data-copy="email">Copiar</button>
+          </li>
+          <li data-contato="whatsapp" hidden>
+            <a class="contact-row" data-href="https://wa.me/{v}" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><strong data-text="{wt}"></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <button class="copy" type="button" data-copy="whatsapp">Copiar</button>
+          </li>
+          <li data-contato="linkedin" hidden>
+            <a class="contact-row" data-href="{v}" href="#" target="_blank" rel="noopener"><span>LinkedIn</span><strong>Caroline da Paz Araújo</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </li>
+          <li>
+            <a class="contact-row" href="https://github.com/pazcarol43-hub" target="_blank" rel="noopener"><span>GitHub</span><strong>@pazcarol43-hub</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </li>
+          <li>
+            <a class="contact-row" href="http://lattes.cnpq.br/5405630902638108" target="_blank" rel="noopener"><span>Lattes</span><strong>lattes.cnpq.br/5405630902638108</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer band">
+    <div class="wrap foot-in">
+      <span class="brand-mark">CP</span>
+      <p>© <span id="ano">2026</span> Caroline da Paz Araújo · Feito à mão com HTML, CSS e JavaScript</p>
+      <a class="link-u" href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <div class="dock" id="dock" aria-label="Atalhos">
+    <a class="dock-me" href="#topo" aria-label="Voltar ao topo">
+      <img src="assets/img/caroline-avatar.jpg" alt="" width="40" height="40">
+      <span><strong>Caroline da Paz</strong><small>Front-end · Gestão Financeira</small></span>
+    </a>
+    <a class="btn btn-sm btn-accent" href="assets/curriculo-caroline-da-paz.pdf" download>Currículo
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+    </a>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
